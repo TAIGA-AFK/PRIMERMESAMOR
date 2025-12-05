@@ -1,0 +1,1850 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instagram Love - Erick & Valeria ❤️ 1 Mes</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Pacifico&family=Great+Vibes&family=Satisfy&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+        
+        :root {
+            --primary: #E1306C;
+            --secondary: #FFDC80;
+            --love-red: #ff4d6d;
+            --love-pink: #ff8fa3;
+            --text-primary: #262626;
+            --text-secondary: #8e8e8e;
+            --bg-color: #fafafa;
+            --border-color: #dbdbdb;
+            --white: #ffffff;
+            --story-gradient: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+            --love-gradient: linear-gradient(45deg, #ff4d6d, #ff8fa3, #ffb3c1);
+        }
+        
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            padding-top: 60px;
+            padding-bottom: 50px;
+            overflow-x: hidden;
+        }
+        
+        /* Header estilo Instagram */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: var(--white);
+            border-bottom: 1px solid var(--border-color);
+            padding: 0 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 60px;
+            z-index: 1000;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo {
+            font-family: 'Dancing Script', cursive;
+            font-size: 28px;
+            font-weight: bold;
+            background: var(--love-gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .logo span {
+            color: var(--love-red);
+        }
+        
+        .header-icons {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .header-icons i {
+            font-size: 20px;
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        
+        .header-icons i:hover {
+            color: var(--primary);
+        }
+        
+        /* Stories */
+        .stories-container {
+            background-color: var(--white);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            margin: 15px auto;
+            padding: 16px 10px;
+            max-width: 500px;
+            overflow-x: auto;
+            white-space: nowrap;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        
+        .stories-container::-webkit-scrollbar {
+            height: 4px;
+        }
+        
+        .stories-container::-webkit-scrollbar-thumb {
+            background-color: var(--love-pink);
+            border-radius: 10px;
+        }
+        
+        .story {
+            display: inline-block;
+            text-align: center;
+            margin: 0 8px;
+            width: 65px;
+        }
+        
+        .story-avatar {
+            width: 62px;
+            height: 62px;
+            border-radius: 50%;
+            padding: 3px;
+            background: var(--story-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 5px;
+            transition: transform 0.3s;
+        }
+        
+        .story-avatar:hover {
+            transform: scale(1.05);
+        }
+        
+        .story-avatar img {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            border: 3px solid white;
+            object-fit: cover;
+        }
+        
+        .story-username {
+            font-size: 11px;
+            color: var(--text-primary);
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 65px;
+        }
+        
+        /* Feed de publicaciones */
+        .feed {
+            max-width: 500px;
+            margin: 0 auto 80px;
+        }
+        
+        .post {
+            background-color: var(--white);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            margin-bottom: 20px;
+            overflow: hidden;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .post:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+        }
+        
+        .post-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 15px;
+        }
+        
+        .post-user {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .post-avatar {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--love-pink);
+        }
+        
+        .post-username {
+            font-weight: 600;
+            font-size: 14px;
+        }
+        
+        .post-options {
+            cursor: pointer;
+            color: var(--text-secondary);
+        }
+        
+        .post-image {
+            width: 100%;
+            max-height: 500px;
+            object-fit: cover;
+            display: block;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        
+        .post-image:hover {
+            transform: scale(1.01);
+        }
+        
+        .post-video {
+            width: 100%;
+            max-height: 500px;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .post-actions {
+            padding: 10px 15px;
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .post-actions-left {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .post-actions i {
+            font-size: 22px;
+            cursor: pointer;
+            color: var(--text-primary);
+            transition: transform 0.2s;
+        }
+        
+        .post-actions i:hover {
+            transform: scale(1.1);
+        }
+        
+        .post-actions i.active {
+            color: var(--love-red);
+        }
+        
+        .post-likes {
+            padding: 8px 15px 0;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        
+        .post-caption {
+            padding: 8px 15px 0;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+        
+        .post-caption .username {
+            font-weight: 600;
+            margin-right: 5px;
+        }
+        
+        .post-comments {
+            padding: 8px 15px 0;
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+        
+        .post-time {
+            padding: 8px 15px 12px;
+            color: var(--text-secondary);
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        /* Footer para aniversario */
+        .footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background-color: var(--white);
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            height: 50px;
+            z-index: 1000;
+            padding: 0 5px;
+        }
+        
+        .footer i {
+            font-size: 20px;
+            color: var(--text-primary);
+            transition: color 0.3s;
+        }
+        
+        .footer i:hover {
+            color: var(--primary);
+        }
+        
+        .footer i.active {
+            color: var(--love-red);
+        }
+        
+        /* Banner de aniversario */
+        .anniversary-banner {
+            background: linear-gradient(90deg, #ff4d6d, #ff8fa3, #ffb3c1, #ffccd5);
+            color: white;
+            text-align: center;
+            padding: 12px 15px;
+            margin: 10px auto;
+            max-width: 500px;
+            border-radius: 15px;
+            font-weight: bold;
+            font-size: 16px;
+            box-shadow: 0 4px 15px rgba(255, 77, 109, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .anniversary-banner::before {
+            content: "❤️";
+            position: absolute;
+            top: -10px;
+            left: 10px;
+            font-size: 20px;
+            opacity: 0.5;
+        }
+        
+        .anniversary-banner::after {
+            content: "💖";
+            position: absolute;
+            bottom: -5px;
+            right: 10px;
+            font-size: 20px;
+            opacity: 0.5;
+        }
+        
+        /* Tipos especiales de post */
+        .poem-post {
+            background: linear-gradient(135deg, #fff0f3, #ffe5ec);
+            border-left: 5px solid var(--love-red);
+        }
+        
+        .note-post {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            border-left: 5px solid #ffb703;
+        }
+        
+        .meme-post {
+            background: linear-gradient(135deg, #caf0f8, #90e0ef);
+            border-left: 5px solid #0077b6;
+        }
+        
+        .poem-content {
+            font-family: 'Dancing Script', cursive;
+            font-size: 20px;
+            line-height: 1.6;
+            padding: 20px;
+            text-align: center;
+            color: #590d22;
+        }
+        
+        .note-content {
+            font-family: 'Great Vibes', cursive;
+            font-size: 22px;
+            line-height: 1.6;
+            padding: 20px;
+            text-align: center;
+            color: #6a040f;
+        }
+        
+        .meme-content {
+            font-family: 'Comic Sans MS', cursive;
+            font-size: 18px;
+            line-height: 1.5;
+            padding: 15px;
+            text-align: center;
+            color: #03045e;
+        }
+        
+        .meme-img {
+            width: 100%;
+            max-height: 300px;
+            object-fit: contain;
+            border-radius: 10px;
+            margin: 10px 0;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        
+        .meme-img:hover {
+            transform: scale(1.02);
+        }
+        
+        .animated-note {
+            background: linear-gradient(135deg, #ffccd5, #ffb3c1);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px;
+            position: relative;
+            animation: float 3s ease-in-out infinite;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+        
+        .animated-note::before {
+            content: "💌";
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            font-size: 24px;
+        }
+        
+        .gif-container {
+            width: 100%;
+            text-align: center;
+            padding: 15px;
+            background-color: #f8f9fa;
+        }
+        
+        .gif-placeholder {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(45deg, #ff4d6d, #ff8fa3, #ffb3c1);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 18px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .gif-placeholder::after {
+            content: "GIF";
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: var(--love-red);
+            color: white;
+            padding: 3px 8px;
+            border-radius: 5px;
+            font-size: 12px;
+        }
+        
+        /* Estilos para videos */
+        .video-container {
+            width: 100%;
+            position: relative;
+            background-color: #000;
+        }
+        
+        .video-player {
+            width: 100%;
+            max-height: 500px;
+            display: block;
+        }
+        
+        .video-controls {
+            position: absolute;
+            bottom: 10px;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .video-container:hover .video-controls {
+            opacity: 1;
+        }
+        
+        .video-controls button {
+            background-color: rgba(0, 0, 0, 0.7);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 18px;
+        }
+        
+        .video-controls button:hover {
+            background-color: rgba(255, 77, 109, 0.7);
+        }
+        
+        /* Visor de imágenes (lightbox) */
+        .image-viewer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.95);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .image-viewer.active {
+            display: flex;
+            opacity: 1;
+        }
+        
+        .viewer-container {
+            position: relative;
+            max-width: 90%;
+            max-height: 90%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .viewer-image {
+            max-width: 100%;
+            max-height: 85vh;
+            object-fit: contain;
+            border-radius: 5px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.5);
+        }
+        
+        .viewer-close {
+            position: absolute;
+            top: -40px;
+            right: 0;
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            font-size: 20px;
+            transition: background 0.3s;
+        }
+        
+        .viewer-close:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        .viewer-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            font-size: 24px;
+            transition: background 0.3s;
+            z-index: 10;
+        }
+        
+        .viewer-nav:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        .viewer-prev {
+            left: 20px;
+        }
+        
+        .viewer-next {
+            right: 20px;
+        }
+        
+        .viewer-counter {
+            position: absolute;
+            bottom: -40px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            color: white;
+            font-size: 16px;
+            font-weight: 500;
+        }
+        
+        .viewer-caption {
+            position: absolute;
+            bottom: -70px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 14px;
+            padding: 0 20px;
+        }
+        
+        /* Responsive para móviles */
+        @media (max-width: 768px) {
+            .header {
+                padding: 0 10px;
+            }
+            
+            .header-icons {
+                gap: 12px;
+            }
+            
+            .logo {
+                font-size: 24px;
+            }
+            
+            .stories-container, .feed, .anniversary-banner {
+                max-width: 95%;
+                margin-left: auto;
+                margin-right: auto;
+            }
+            
+            .post-image, .post-video, .video-player {
+                max-height: 400px;
+            }
+            
+            .story {
+                width: 60px;
+                margin: 0 5px;
+            }
+            
+            .story-avatar {
+                width: 56px;
+                height: 56px;
+            }
+            
+            .story-avatar img {
+                width: 50px;
+                height: 50px;
+            }
+            
+            .poem-content, .note-content {
+                font-size: 18px;
+                padding: 15px;
+            }
+            
+            .gif-placeholder {
+                height: 200px;
+            }
+            
+            .viewer-nav {
+                width: 40px;
+                height: 40px;
+                font-size: 20px;
+            }
+            
+            .viewer-prev {
+                left: 10px;
+            }
+            
+            .viewer-next {
+                right: 10px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .post-image, .post-video, .video-player {
+                max-height: 350px;
+            }
+            
+            .header-icons i, .footer i {
+                font-size: 18px;
+            }
+            
+            .anniversary-banner {
+                font-size: 14px;
+                padding: 10px;
+            }
+            
+            .story-username {
+                font-size: 10px;
+            }
+            
+            .post-avatar {
+                width: 32px;
+                height: 32px;
+            }
+            
+            .post-username {
+                font-size: 13px;
+            }
+            
+            .post-actions i {
+                font-size: 20px;
+            }
+            
+            .viewer-nav {
+                width: 35px;
+                height: 35px;
+                font-size: 18px;
+            }
+            
+            .viewer-prev {
+                left: 5px;
+            }
+            
+            .viewer-next {
+                right: 5px;
+            }
+        }
+        
+        @media (max-width: 360px) {
+            .post-image, .post-video, .video-player {
+                max-height: 300px;
+            }
+            
+            .logo {
+                font-size: 22px;
+            }
+            
+            .anniversary-banner {
+                font-size: 13px;
+            }
+        }
+        
+        .heart-animation {
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+        
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            5% { transform: scale(1.1); }
+            10% { transform: scale(1); }
+            15% { transform: scale(1.1); }
+            20% { transform: scale(1); }
+            100% { transform: scale(1); }
+        }
+        
+        .love-count {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 15px;
+            background: linear-gradient(135deg, #ffccd5, #ffb3c1);
+            border-radius: 10px;
+            margin: 15px;
+            font-weight: bold;
+            color: #590d22;
+        }
+        
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2px;
+        }
+        
+        .photo-grid img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        
+        .photo-grid img:hover {
+            transform: scale(1.05);
+        }
+        
+        .post-tag {
+            display: inline-block;
+            background-color: var(--love-pink);
+            color: white;
+            padding: 3px 8px;
+            border-radius: 20px;
+            font-size: 11px;
+            margin-right: 5px;
+            margin-bottom: 5px;
+        }
+        
+        .tags-container {
+            padding: 0 15px 10px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="logo-container">
+            <h1 class="logo">Erick & Valeria<span>❤️</span></h1>
+        </div>
+        <div class="header-icons">
+            <i class="fas fa-home active"></i>
+            <i class="fas fa-paper-plane"></i>
+            <i class="fas fa-plus-square"></i>
+            <i class="fas fa-heart"></i>
+            <i class="fas fa-user"></i>
+        </div>
+    </header>
+    
+    <!-- Banner de aniversario -->
+    <div class="anniversary-banner">
+        <i class="fas fa-heart heart-animation"></i> ¡Feliz 1 mes juntos Erick & Valeria! <i class="fas fa-heart heart-animation"></i>
+    </div>
+    
+    <!-- Stories -->
+    <div class="stories-container">
+        <div class="story">
+            <div class="story-avatar">
+                <img src="1.jpg" alt="Avatar">
+            </div>
+            <div class="story-username">Erick</div>
+        </div>
+        <div class="story">
+            <div class="story-avatar">
+                <img src="2.jpg" alt="Avatar">
+            </div>
+            <div class="story-username">Valeria</div>
+        </div>
+        <div class="story">
+            <div class="story-avatar">
+                <img src="https://i.pravatar.cc/150?img=8" alt="Avatar">
+            </div>
+            <div class="story-username">Carlos</div>
+        </div>
+        <div class="story">
+            <div class="story-avatar">
+                <img src="https://i.pravatar.cc/150?img=12" alt="Avatar">
+            </div>
+            <div class="story-username">Ana</div>
+        </div>
+        <div class="story">
+            <div class="story-avatar">
+                <img src="https://i.pravatar.cc/150?img=15" alt="Avatar">
+            </div>
+            <div class="story-username">Miguel</div>
+        </div>
+        <div class="story">
+            <div class="story-avatar">
+                <img src="https://i.pravatar.cc/150?img=20" alt="Avatar">
+            </div>
+            <div class="story-username">Sofía</div>
+        </div>
+    </div>
+    
+    <!-- Feed de publicaciones -->
+    <div class="feed" id="feed">
+        <!-- Las publicaciones se generarán con JavaScript -->
+    </div>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <i class="fas fa-home active"></i>
+        <i class="fas fa-search"></i>
+        <i class="fas fa-camera"></i>
+        <i class="fas fa-heart"></i>
+        <i class="fas fa-user"></i>
+    </footer>
+
+    <!-- Visor de imágenes (lightbox) -->
+    <div class="image-viewer" id="imageViewer">
+        <div class="viewer-container">
+            <button class="viewer-close" id="viewerClose">
+                <i class="fas fa-times"></i>
+            </button>
+            <button class="viewer-nav viewer-prev" id="viewerPrev">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <button class="viewer-nav viewer-next" id="viewerNext">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+            <img class="viewer-image" id="viewerImage" src="" alt="Imagen ampliada">
+            <div class="viewer-counter" id="viewerCounter"></div>
+            <div class="viewer-caption" id="viewerCaption"></div>
+        </div>
+    </div>
+
+    <script>
+        // Datos de publicaciones para Erick y Valeria
+        const posts = [
+            {
+                id: 1,
+                type: "photo",
+                username: "Erick_T",
+                avatar: "1.jpg",
+                image: "0.jpg",
+                likes: 287,
+                caption: "Celebrando nuestro primer mes juntos mi amor ❤️ #1MesConValeria #ErickYValeria",
+                comments: [
+                    {username: "Valeria", text: "Te amo mi vida ❤️ el mes más feliz de mi vida"},
+                    {username: "carlos_amigo", text: "¡Felicitaciones hermano! Se ven muy felices"},
+                    {username: "ana_bff", text: "Que linda pareja 😍 #AmorVerdadero"}
+                ],
+                time: "HACE 2 HORAS",
+                tags: ["#1Mes", "#Amor", "#ParejaFeliz"]
+            },
+            {
+                id: 2,
+                type: "poem",
+                username: "Valeria",
+                avatar: "2.jpg",
+                likes: 342,
+                caption: "Un poema para mi amor en nuestro primer mes 💖",
+                comments: [
+                    {username: "Erick_T", text: "Eres la poeta más linda del mundo, te amo Valeria ❤️"},
+                    {username: "sofia_ami", text: "Que hermoso poema Valeria 😭"},
+                    {username: "miguel_comp", text: "¡Qué talento! Feliz mes"}
+                ],
+                time: "HACE 5 HORAS",
+                tags: ["#PoemaDeAmor", "#1Mes", "#ErickYValeria"]
+            },
+            {
+                id: 3,
+                type: "meme",
+                username: "Erick_T",
+                avatar: "1.jpg",
+                likes: 189,
+                caption: "Cuando Valeria me sonríe 😂 #MemesDeAmor #ParejaGraciosa",
+                comments: [
+                    {username: "Valeria", text: "Jajaja es verdad, tú haces lo mismo 😂"},
+                    {username: "carlos_amigo", text: "Jajaja totalmente identificado"},
+                    {username: "ana_bff", text: "Los memes de pareja son los mejores"}
+                ],
+                time: "HACE 8 HORAS",
+                tags: ["#Meme", "#AmorDivertido", "#Pareja"]
+            },
+            {
+                id: 4,
+                type: "note",
+                username: "Valeria",
+                avatar: "2.jpg",
+                likes: 265,
+                caption: "Una cartita para mi novio en nuestro mesiversario 💌",
+                comments: [
+                    {username: "Erick_T", text: "Leí esto con lágrimas en los ojos, te amo mi vida 💖"},
+                    {username: "sofia_ami", text: "Que linda cartita 😍"},
+                    {username: "miguel_comp", text: "Hermosas palabras Valeria"}
+                ],
+                time: "HACE 12 HORAS",
+                tags: ["#Cartita", "#Mesiversario", "#Amor"]
+            },
+            {
+                id: 5,
+                type: "gif",
+                username: "Erick_T",
+                avatar: "1.jpg",
+                likes: 178,
+                caption: "Así me siento en este primer mes contigo Valeria 🥰 #GIFDeAmor #Feliz",
+                comments: [
+                    {username: "Valeria", text: "Yo también mi amor, el corazón me late fuerte por ti 💓"},
+                    {username: "carlos_amigo", text: "Ese GIF es perfecto jaja"},
+                    {username: "ana_bff", text: "Que tiernos 😊"}
+                ],
+                time: "HACE 1 DÍA",
+                tags: ["#GIF", "#Feliz", "#Amor"]
+            },
+            {
+                id: 6,
+                type: "photo",
+                username: "Valeria",
+                avatar: "2.jpg",
+                image: "13.jpg",
+                likes: 421,
+                caption: "Nuestra primera foto juntos 💕 #Recuerdo #PrimerMes #ErickYValeria",
+                comments: [
+                    {username: "Erick_T", text: "El día más feliz de mi vida 💖"},
+                    {username: "sofia_ami", text: "Se ven tan enamorados desde el principio 😍"},
+                    {username: "miguel_comp", text: "Linda foto, felicidades"}
+                ],
+                time: "HACE 1 DÍA",
+                tags: ["#PrimeraFoto", "#Recuerdo", "#1Mes"]
+            }
+        ];
+        
+        // Variables para el visor de imágenes
+        let currentImageIndex = 0;
+        let currentImageArray = [];
+        let currentCaption = "";
+        
+        // Elementos del visor
+        const imageViewer = document.getElementById('imageViewer');
+        const viewerImage = document.getElementById('viewerImage');
+        const viewerClose = document.getElementById('viewerClose');
+        const viewerPrev = document.getElementById('viewerPrev');
+        const viewerNext = document.getElementById('viewerNext');
+        const viewerCounter = document.getElementById('viewerCounter');
+        const viewerCaption = document.getElementById('viewerCaption');
+        
+        // Función para abrir el visor de imágenes
+        function openImageViewer(images, startIndex = 0, caption = "") {
+            currentImageArray = images;
+            currentImageIndex = startIndex;
+            currentCaption = caption;
+            
+            if (currentImageArray.length > 0) {
+                viewerImage.src = currentImageArray[currentImageIndex];
+                updateViewerCounter();
+                viewerCaption.textContent = currentCaption;
+                imageViewer.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+        
+        // Función para cerrar el visor
+        function closeImageViewer() {
+            imageViewer.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+        
+        // Función para cambiar a la imagen anterior
+        function showPrevImage() {
+            if (currentImageArray.length > 0) {
+                currentImageIndex = (currentImageIndex - 1 + currentImageArray.length) % currentImageArray.length;
+                viewerImage.src = currentImageArray[currentImageIndex];
+                updateViewerCounter();
+            }
+        }
+        
+        // Función para cambiar a la siguiente imagen
+        function showNextImage() {
+            if (currentImageArray.length > 0) {
+                currentImageIndex = (currentImageIndex + 1) % currentImageArray.length;
+                viewerImage.src = currentImageArray[currentImageIndex];
+                updateViewerCounter();
+            }
+        }
+        
+        // Función para actualizar el contador
+        function updateViewerCounter() {
+            if (currentImageArray.length > 1) {
+                viewerCounter.textContent = `${currentImageIndex + 1} / ${currentImageArray.length}`;
+            } else {
+                viewerCounter.textContent = "";
+            }
+        }
+        
+        // Event listeners para el visor
+        viewerClose.addEventListener('click', closeImageViewer);
+        viewerPrev.addEventListener('click', showPrevImage);
+        viewerNext.addEventListener('click', showNextImage);
+        
+        // Cerrar con la tecla ESC
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && imageViewer.classList.contains('active')) {
+                closeImageViewer();
+            } else if (e.key === 'ArrowLeft' && imageViewer.classList.contains('active')) {
+                showPrevImage();
+            } else if (e.key === 'ArrowRight' && imageViewer.classList.contains('active')) {
+                showNextImage();
+            }
+        });
+        
+        // Cerrar haciendo clic fuera de la imagen
+        imageViewer.addEventListener('click', (e) => {
+            if (e.target === imageViewer) {
+                closeImageViewer();
+            }
+        });
+        
+        // Generar las publicaciones en el feed
+        const feed = document.getElementById('feed');
+        
+        posts.forEach(post => {
+            let postElement = document.createElement('div');
+            postElement.className = 'post';
+            
+            // Añadir clase especial según el tipo de post
+            if (post.type === 'poem') postElement.classList.add('poem-post');
+            if (post.type === 'note') postElement.classList.add('note-post');
+            if (post.type === 'meme') postElement.classList.add('meme-post');
+            
+            // Generar número aleatorio de likes (entre 150 y 500)
+            const randomLikes = post.likes || Math.floor(Math.random() * 350) + 150;
+            
+            // Generar HTML según el tipo de post
+            let postContent = '';
+            
+            switch(post.type) {
+                case 'photo':
+                    postContent = `
+                        <img src="${post.image || 'https://picsum.photos/500/500?random=' + post.id}" alt="Post" class="post-image" data-image-src="${post.image || 'https://picsum.photos/500/500?random=' + post.id}" onerror="this.src='https://picsum.photos/500/500?random=' + ${post.id}">
+                    `;
+                    break;
+                    
+                case 'poem':
+                    postContent = `
+                        <div class="poem-content">
+                            <p>En este primer mes contigo,</p>
+                            <p>mi corazón late con más fuerza,</p>
+                            <p>cada día a tu lado es un regalo,</p>
+                            <p>una dulce y hermosa pieza.</p>
+                            <br>
+                            <p>Erick, eres mi sol en la mañana,</p>
+                            <p>mi luna en la oscuridad,</p>
+                            <p>en solo un mes has cambiado mi vida,</p>
+                            <p>llenándola de felicidad.</p>
+                            <br>
+                            <p>Te amo más de lo que las palabras,</p>
+                            <p>pueden alguna vez expresar,</p>
+                            <p>y espero que sean muchos meses más,</p>
+                            <p>a tu lado para siempre estar.</p>
+                            <br>
+                            <p>Con todo mi amor,</p>
+                            <p>Valeria ❤️</p>
+                        </div>
+                    `;
+                    break;
+                    
+                case 'meme':
+                    postContent = `
+                        <div class="meme-content">
+                            <p><strong>Cuando Vale me dice que me ama:</strong></p>
+                            <img src="jaja.gif" class="meme-img" data-image-src="jaja.gif">
+                            <p>Mi corazón: 💓💓💓</p>
+                            <p>Mi cara: 😊😍🥰</p>
+                            <p>Mi mente: "Es la mujer más perfecta"</p>
+                        </div>
+                    `;
+                    break;
+                    
+                case 'note':
+                    postContent = `
+                        <div class="animated-note">
+                            <div class="note-content">
+                                <p>Mi querido Erick,</p>
+                                <p>Este primer mes contigo ha sido mágico.</p>
+                                <p>Cada risa, cada mirada, cada momento juntos</p>
+                                <p>ha llenado mi vida de colores y alegría.</p>
+                                <br>
+                                <p>Gracias por ser tan increíble,</p>
+                                <p>por hacerme reír, por escucharme,</p>
+                                <p>por ser mi apoyo y mi mejor amigo.</p>
+                                <br>
+                                <p>Espero que esto sea solo el comienzo</p>
+                                <p>de una historia larga y hermosa juntos.</p>
+                                <br>
+                                <p>Con todo mi cariño,</p>
+                                <p>Tu Valeria 💖</p>
+                            </div>
+                        </div>
+                    `;
+                    break;
+                    
+                case 'gif':
+                    postContent = `
+                        <div class="gif-container">
+                            <div class="gif-placeholder">
+                                <div>
+                                    <img src="pa.gif" class="meme-img" data-image-src="pa.gif">
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    break;
+            }
+            
+            postElement.innerHTML = `
+                <div class="post-header">
+                    <div class="post-user">
+                        <img src="${post.avatar}" alt="Avatar" class="post-avatar">
+                        <div class="post-username">${post.username}</div>
+                    </div>
+                    <div class="post-options">
+                        <i class="fas fa-ellipsis-h"></i>
+                    </div>
+                </div>
+                ${postContent}
+                <div class="post-actions">
+                    <div class="post-actions-left">
+                        <i class="far fa-heart" data-post="${post.id}"></i>
+                        <i class="far fa-comment"></i>
+                        <i class="far fa-paper-plane"></i>
+                    </div>
+                    <div class="post-actions-right">
+                        <i class="far fa-bookmark"></i>
+                    </div>
+                </div>
+                <div class="post-likes" id="likes-${post.id}">${randomLikes.toLocaleString()} me gusta</div>
+                <div class="post-caption">
+                    <span class="username">${post.username}</span> ${post.caption}
+                </div>
+                ${post.tags ? `<div class="tags-container">${post.tags.map(tag => `<span class="post-tag">${tag}</span>`).join('')}</div>` : ''}
+                <div class="post-comments">
+                    ${post.comments.map(comment => `
+                        <div style="margin-bottom: 5px;">
+                            <span class="username">${comment.username}</span> ${comment.text}
+                        </div>
+                    `).join('')}
+                    <div style="color: var(--text-secondary); margin-top: 5px; font-size: 13px;">Ver los ${post.comments.length + Math.floor(Math.random() * 10)} comentarios</div>
+                </div>
+                <div class="post-time">${post.time}</div>
+            `;
+            
+            feed.appendChild(postElement);
+        });
+        
+        // Post especial del mesiversario
+        const anniversaryPost = document.createElement('div');
+        anniversaryPost.className = 'post';
+        anniversaryPost.innerHTML = `
+            <div class="post-header">
+                <div class="post-user">
+                    <img src="2.jpg" class="post-avatar">
+                    <div class="post-username">Erick_y_Valeria</div>
+                </div>
+            </div>
+            <div class="love-count">
+                <i class="fas fa-heart heart-animation" style="font-size: 24px;"></i>
+                <div style="font-size: 18px;">¡1 MES JUNTOS!</div>
+                <i class="fas fa-heart heart-animation" style="font-size: 24px;"></i>
+            </div>
+            <div class="photo-grid">
+                <img src="7.jpg" data-image-src="7.jpg" onerror="this.src='https://picsum.photos/200/200?random=1'">
+                <img src="3.jpg" data-image-src="3.jpg" onerror="this.src='https://picsum.photos/200/200?random=3'">
+                <img src="6.jpg" data-image-src="6.jpg" onerror="this.src='https://picsum.photos/200/200?random=6'">
+                <img src="8.jpg" data-image-src="8.jpg" onerror="this.src='https://picsum.photos/200/200?random=2'">
+                <img src="10.jpg" data-image-src="10.jpg" onerror="this.src='https://picsum.photos/200/200?random=2'">
+                <img src="11.jpg" data-image-src="11.jpg" onerror="this.src='https://picsum.photos/200/200?random=2'">
+                <img src="12.jpg" data-image-src="12.jpg" onerror="this.src='https://picsum.photos/200/200?random=2'">
+                <img src="13.jpg" data-image-src="13.jpg" onerror="this.src='https://picsum.photos/200/200?random=2'">
+                <img src="14.jpg" data-image-src="14.jpg" onerror="this.src='https://picsum.photos/200/200?random=2'">
+            </div>
+            <div class="post-caption" style="text-align: center; padding: 15px; font-weight: bold; color: var(--love-red);">
+                Nuestro primer mes en fotos ❤️ #ErickYValeria #1Mes #Amor
+            </div>
+            <div class="tags-container">
+                <span class="post-tag">#1MesDeAmor</span>
+                <span class="post-tag">#ErickYValeria</span>
+                <span class="post-tag">#ParejaFeliz</span>
+                <span class="post-tag">#Mesiversario</span>
+                <span class="post-tag">#AmorVerdadero</span>
+            </div>
+            <div class="post-actions">
+                <div class="post-actions-left">
+                    <i class="fas fa-heart active" data-post="anniversary"></i>
+                    <i class="far fa-comment"></i>
+                    <i class="far fa-paper-plane"></i>
+                </div>
+            </div>
+            <div class="post-likes" id="likes-anniversary">1,234 me gusta</div>
+            <div class="post-comments">
+                <div><span class="username">Valeria</span> El mes más feliz de mi vida mi amor ❤️</div>
+                <div><span class="username">Erick_T</span> Solo el primero de muchos más mi vida, te amo 💖</div>
+                <div><span class="username">carlos_amigo</span> ¡Felicidades a los dos! Se ven muy felices</div>
+                <div><span class="username">ana_bff</span> Que linda pareja, feliz mes 😍</div>
+            </div>
+            <div class="post-time">HACE 1 DÍA</div>
+        `;
+        
+        feed.appendChild(anniversaryPost);
+        
+        // Post de video integrado
+        const videoPost = document.createElement('div');
+        videoPost.className = 'post';
+        videoPost.innerHTML = `
+            <div class="post-header">
+                <div class="post-user">
+                    <img src="1.jpg" alt="Avatar" class="post-avatar">
+                    <div class="post-username">Erick_T</div>
+                </div>
+            </div>
+            <div class="video-container">
+                <video class="video-player" controls poster="video-thumbnail.jpg">
+                    <source src="vale.mp4" type="video/mp4">
+                    <source src="video1.webm" type="video/webm">
+                    Tu navegador no soporta el elemento de video.
+                </video>
+                <div class="video-controls">
+                    <button class="play-btn" title="Reproducir/Pausar">
+                        <i class="fas fa-play"></i>
+                    </button>
+                    <button class="volume-btn" title="Silenciar/Activar sonido">
+                        <i class="fas fa-volume-up"></i>
+                    </button>
+                    <button class="fullscreen-btn" title="Pantalla completa">
+                        <i class="fas fa-expand"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="post-caption" style="padding: 15px; text-align: center;">
+                Un pequeño recopilatorio de nuestro primer mes juntos ❤️ #VideoDeAmor #Recuerdos #ErickYValeria
+            </div>
+            <div class="tags-container">
+                <span class="post-tag">#Video</span>
+                <span class="post-tag">#Recopilatorio</span>
+                <span class="post-tag">#1Mes</span>
+                <span class="post-tag">#Amor</span>
+            </div>
+            <div class="post-actions">
+                <div class="post-actions-left">
+                    <i class="far fa-heart" data-post="video"></i>
+                    <i class="far fa-comment"></i>
+                    <i class="far fa-paper-plane"></i>
+                </div>
+            </div>
+            <div class="post-likes" id="likes-video">876 me gusta</div>
+            <div class="post-comments">
+                <div><span class="username">Valeria</span> Me encanta este video mi amor! Cada momento es especial 💖</div>
+                <div><span class="username">carlos_amigo</span> Que buen recopilatorio!</div>
+                <div><span class="username">ana_bff</span> Se les ve tan felices en todos los momentos!</div>
+            </div>
+            <div class="post-time">HACE 2 DÍAS</div>
+        `;
+        feed.appendChild(videoPost);
+
+        // ============================================
+        // NUEVAS PUBLICACIONES AGREGADAS
+        // ============================================
+
+        // Post de GIF animado romántico
+        const gifPost1 = document.createElement('div');
+        gifPost1.className = 'post';
+        gifPost1.innerHTML = `
+            <div class="post-header">
+                <div class="post-user">
+                    <img src="2.jpg" alt="Avatar" class="post-avatar">
+                    <div class="post-username">Valeria</div>
+                </div>
+            </div>
+            <div class="gif-container">
+                <video class="video-player" controls poster="video2-thumbnail.jpg">
+                    <source src="rapido.mp4" type="video/mp4">
+                    <source src="video2.webm" type="video/webm">
+                    Tu navegador no soporta el elemento de video.
+                </video>
+            </div>
+            <div class="post-caption" style="text-align: center; padding: 15px;">
+                Así de rápido pasó nuestro primer mes juntos 💖 #GIFDeAmor #TiempoVuela #ErickYValeria
+            </div>
+            <div class="tags-container">
+                <span class="post-tag">#GIFRomantico</span>
+                <span class="post-tag">#1Mes</span>
+                <span class="post-tag">#Amor</span>
+                <span class="post-tag">#TiempoVuela</span>
+            </div>
+            <div class="post-actions">
+                <div class="post-actions-left">
+                    <i class="far fa-heart" data-post="gif1"></i>
+                    <i class="far fa-comment"></i>
+                    <i class="far fa-paper-plane"></i>
+                </div>
+            </div>
+            <div class="post-likes" id="likes-gif1">543 me gusta</div>
+            <div class="post-comments">
+                <div><span class="username">Erick_T</span> Pero cada día contigo es eternamente especial mi amor ❤️</div>
+                <div><span class="username">sofia_ami</span> Que GIF tan bonito 😍</div>
+                <div><span class="username">carlos_amigo</span> ¡El tiempo vuela cuando te diviertes!</div>
+            </div>
+            <div class="post-time">HACE 3 HORAS</div>
+        `;
+        feed.appendChild(gifPost1);
+
+        // Post de imagen especial
+        const imagePost1 = document.createElement('div');
+        imagePost1.className = 'post';
+        imagePost1.innerHTML = `
+            <div class="post-header">
+                <div class="post-user">
+                    <img src="1.jpg" alt="Avatar" class="post-avatar">
+                    <div class="post-username">Erick_T</div>
+                </div>
+            </div>
+            <img src="14.jpg" alt="Foto especial" class="post-image" data-image-src="14.jpg" onerror="this.src='https://picsum.photos/500/500?random=14'">
+            <div class="post-caption" style="text-align: center; padding: 15px;">
+                Esta foto la tengo como fondo de pantalla desde nuestro primer día 💕 #Favorita #RecuerdoEspecial #ErickYValeria
+            </div>
+            <div class="tags-container">
+                <span class="post-tag">#FotoFavorita</span>
+                <span class="post-tag">#FondoDePantalla</span>
+                <span class="post-tag">#Recuerdo</span>
+                <span class="post-tag">#Amor</span>
+            </div>
+            <div class="post-actions">
+                <div class="post-actions-left">
+                    <i class="far fa-heart" data-post="img1"></i>
+                    <i class="far fa-comment"></i>
+                    <i class="far fa-paper-plane"></i>
+                </div>
+            </div>
+            <div class="post-likes" id="likes-img1">621 me gusta</div>
+            <div class="post-comments">
+                <div><span class="username">Valeria</span> Es mi foto favorita también mi amor 😭💖</div>
+                <div><span class="username">ana_bff</span> Que foto tan linda y espontánea!</div>
+                <div><span class="username">miguel_comp</span> Se les ve muy naturales y felices</div>
+            </div>
+            <div class="post-time">HACE 6 HORAS</div>
+        `;
+        feed.appendChild(imagePost1);
+
+        // Post de GIF divertido
+        const gifPost2 = document.createElement('div');
+        gifPost2.className = 'post';
+        gifPost2.innerHTML = `
+            <div class="post-header">
+                <div class="post-user">
+                    <img src="2.jpg" alt="Avatar" class="post-avatar">
+                    <div class="post-username">Valeria</div>
+                </div>
+            </div>
+            <div class="gif-container">
+                <img src="java.gif" class="meme-img" alt="GIF divertido" style="height: 300px;" data-image-src="java.gif">
+            </div>
+            <div class="post-caption" style="text-align: center; padding: 15px;">
+                Cuando Erick hace algo romántico sin esperarlo 😂💖 #GIFDivertido #Sorpresas #ParejaDivertida
+            </div>
+            <div class="tags-container">
+                <span class="post-tag">#GIFDivertido</span>
+                <span class="post-tag">#Sorpresa</span>
+                <span class="post-tag">#Romance</span>
+                <span class="post-tag">#Pareja</span>
+            </div>
+            <div class="post-actions">
+                <div class="post-actions-left">
+                    <i class="far fa-heart" data-post="gif2"></i>
+                    <i class="far fa-comment"></i>
+                    <i class="far fa-paper-plane"></i>
+                </div>
+            </div>
+            <div class="post-likes" id="likes-gif2">398 me gusta</div>
+            <div class="post-comments">
+                <div><span class="username">Erick_T</span> Jaja siempre tratando de sorprenderte mi vida 😘</div>
+                <div><span class="username">carlos_amigo</span> Erick siempre fue romántico!</div>
+                <div><span class="username">sofia_ami</span> Que lindo tener esos detalles 💖</div>
+            </div>
+            <div class="post-time">HACE 9 HORAS</div>
+        `;
+        feed.appendChild(gifPost2);
+
+        // Post de video casero integrado
+        const videoCaseroPost = document.createElement('div');
+        videoCaseroPost.className = 'post';
+        videoCaseroPost.innerHTML = `
+            <div class="post-header">
+                <div class="post-user">
+                    <img src="2.jpg" alt="Avatar" class="post-avatar">
+                    <div class="post-username">Valeria</div>
+                </div>
+            </div>
+            <div class="video-container">
+                <video class="video-player" controls poster="video2-thumbnail.jpg">
+                    <source src="video.mp4" type="video/mp4">
+                    <source src="video2.webm" type="video/webm">
+                    Tu navegador no soporta el elemento de video.
+                </video>
+                <div class="video-controls">
+                    <button class="play-btn" title="Reproducir/Pausar">
+                        <i class="fas fa-play"></i>
+                    </button>
+                    <button class="volume-btn" title="Silenciar/Activar sonido">
+                        <i class="fas fa-volume-up"></i>
+                    </button>
+                    <button class="fullscreen-btn" title="Pantalla completa">
+                        <i class="fas fa-expand"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="post-caption" style="text-align: center; padding: 15px;">
+                Un video que hice con mucho amor para ti, Erick 💖 #VideoCasero #Sorpresa #Amor
+            </div>
+            <div class="tags-container">
+                <span class="post-tag">#VideoCasero</span>
+                <span class="post-tag">#Sorpresa</span>
+                <span class="post-tag">#Mesiversario</span>
+                <span class="post-tag">#Amor</span>
+            </div>
+            <div class="post-actions">
+                <div class="post-actions-left">
+                    <i class="far fa-heart" data-post="videocasero"></i>
+                    <i class="far fa-comment"></i>
+                    <i class="far fa-paper-plane"></i>
+                </div>
+            </div>
+            <div class="post-likes" id="likes-videocasero">687 me gusta</div>
+            <div class="post-comments">
+                <div><span class="username">Erick_T</span> No puedo esperar para verlo mi amor! 😭💖</div>
+                <div><span class="username">sofia_ami</span> Que detalle tan bonito Valeria!</div>
+                <div><span class="username">carlos_amigo</span> Erick tienes mucha suerte!</div>
+            </div>
+            <div class="post-time">HACE 12 HORAS</div>
+        `;
+        feed.appendChild(videoCaseroPost);
+
+        // Post de collage de imágenes
+        const collagePost = document.createElement('div');
+        collagePost.className = 'post';
+        collagePost.innerHTML = `
+            <div class="post-header">
+                <div class="post-user">
+                    <img src="2.jpg" alt="Avatar" class="post-avatar">
+                    <div class="post-username">Valeria</div>
+                </div>
+            </div>
+            <div class="photo-grid" style="grid-template-columns: repeat(2, 1fr); gap: 5px; padding: 5px;">
+                <img src="0.jpg" data-image-src="0.jpg" onerror="this.src='https://picsum.photos/200/200?random=3'">
+                <img src="4.jpg" data-image-src="4.jpg" onerror="this.src='https://picsum.photos/200/200?random=4'">
+                <img src="5.jpg" data-image-src="5.jpg" onerror="this.src='https://picsum.photos/200/200?random=5'">
+                <img src="9.jpg" data-image-src="9.jpg" onerror="this.src='https://picsum.photos/200/200?random=2'">
+            </div>
+            <div class="post-caption" style="text-align: center; padding: 15px;">
+                Algunas de mis fotos favoritas de nuestro primer mes 📸✨ #Collage #FotosFavoritas #RecuerdosBonitos
+            </div>
+            <div class="tags-container">
+                <span class="post-tag">#Collage</span>
+                <span class="post-tag">#FotosFavoritas</span>
+                <span class="post-tag">#Recuerdos</span>
+                <span class="post-tag">#1Mes</span>
+            </div>
+            <div class="post-actions">
+                <div class="post-actions-left">
+                    <i class="far fa-heart" data-post="collage"></i>
+                    <i class="far fa-comment"></i>
+                    <i class="far fa-paper-plane"></i>
+                </div>
+            </div>
+            <div class="post-likes" id="likes-collage">456 me gusta</div>
+            <div class="post-comments">
+                <div><span class="username">Erick_T</span> Esas son mis favoritas también mi amor 💖</div>
+                <div><span class="username">sofia_ami</span> Que lindo collage! Todas las fotos son preciosas</div>
+                <div><span class="username">carlos_amigo</span> Se les ve muy felices en todas</div>
+            </div>
+            <div class="post-time">HACE 1 DÍA</div>
+        `;
+        feed.appendChild(collagePost);
+
+        // Post de GIF tierno
+        const gifPost3 = document.createElement('div');
+        gifPost3.className = 'post';
+        gifPost3.innerHTML = `
+            <div class="post-header">
+                <div class="post-user">
+                    <img src="1.jpg" alt="Avatar" class="post-avatar">
+                    <div class="post-username">Erick_T</div>
+                </div>
+            </div>
+            <div class="gif-container">
+                <img src="si.gif" class="meme-img" alt="GIF tierno" style="height: 300px;" data-image-src="si.gif">
+                <video class="video-player" controls poster="video-thumbnail.jpg">
+                    <source src="vale.mp4" type="video/mp4">
+                    <source src="video1.webm" type="video/webm">
+                    Tu navegador no soporta el elemento de video.
+                </video>
+            </div>
+            <div class="post-caption" style="text-align: center; padding: 15px;">
+                Así me siento cuando pienso en nuestro futuro juntos 💭💖 #FuturoJuntos #Sueños #AmorVerdadero
+            </div>
+            <div class="tags-container">
+                <span class="post-tag">#GIFTierno</span>
+                <span class="post-tag">#Futuro</span>
+                <span class="post-tag">#Sueños</span>
+                <span class="post-tag">#Amor</span>
+            </div>
+            <div class="post-actions">
+                <div class="post-actions-left">
+                    <i class="far fa-heart" data-post="gif3"></i>
+                    <i class="far fa-comment"></i>
+                    <i class="far fa-paper-plane"></i>
+                </div>
+            </div>
+            <div class="post-likes" id="likes-gif3">512 me gusta</div>
+            <div class="post-comments">
+                <div><span class="username">Valeria</span> Yo también mi amor, nuestro futuro será hermoso juntos ❤️</div>
+                <div><span class="username">ana_bff</span> Que GIF tan tierno y significativo!</div>
+                <div><span class="username">miguel_comp</span> Me encanta esa perspectiva positiva</div>
+            </div>
+            <div class="post-time">HACE 1 DÍA</div>
+        `;
+        feed.appendChild(gifPost3);
+
+        // Post de video corto integrado
+        const videoCortoPost = document.createElement('div');
+        videoCortoPost.className = 'post';
+        videoCortoPost.innerHTML = `
+            <div class="post-header">
+                <div class="post-user">
+                    <img src="2.jpg" alt="Avatar" class="post-avatar">
+                    <div class="post-username">Valeria</div>
+                </div>
+            </div>
+            <div class="video-container">
+                <video class="video-player" controls poster="video3-thumbnail.jpg">
+                    <source src="0000.mp4" type="video/mp4">
+                    <source src="video3.webm" type="video/webm">
+                    Tu navegador no soporta el elemento de video.
+                </video>
+                <div class="video-controls">
+                    <button class="play-btn" title="Reproducir/Pausar">
+                        <i class="fas fa-play"></i>
+                    </button>
+                    <button class="volume-btn" title="Silenciar/Activar sonido">
+                        <i class="fas fa-volume-up"></i>
+                    </button>
+                    <button class="fullscreen-btn" title="Pantalla completa">
+                        <i class="fas fa-expand"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="post-caption" style="text-align: center; padding: 15px;">
+                Un momento especial que quise grabar para recordar siempre 💕 #MomentoEspecial #VideoCorto #Recuerdo
+            </div>
+            <div class="tags-container">
+                <span class="post-tag">#VideoCorto</span>
+                <span class="post-tag">#MomentoEspecial</span>
+                <span class="post-tag">#Recuerdo</span>
+                <span class="post-tag">#Amor</span>
+            </div>
+            <div class="post-actions">
+                <div class="post-actions-left">
+                    <i class="far fa-heart" data-post="videocorto"></i>
+                    <i class="far fa-comment"></i>
+                    <i class="far fa-paper-plane"></i>
+                </div>
+            </div>
+            <div class="post-likes" id="likes-videocorto">589 me gusta</div>
+            <div class="post-comments">
+                <div><span class="username">Erick_T</span> Ese momento fue mágico mi amor! 💖</div>
+                <div><span class="username">ana_bff</span> Que video tan tierno!</div>
+                <div><span class="username">carlos_amigo</span> Se les ve tan felices!</div>
+            </div>
+            <div class="post-time">HACE 2 DÍAS</div>
+        `;
+        feed.appendChild(videoCortoPost);
+
+        // Post final especial con múltiples GIFs
+        const finalPost = document.createElement('div');
+        finalPost.className = 'post';
+        finalPost.innerHTML = `
+            <div class="post-header">
+                <div class="post-user">
+                    <img src="1.jpg" alt="Avatar" class="post-avatar">
+                    <div class="post-username">Erick_T</div>
+                </div>
+            </div>
+            <div style="padding: 20px; text-align: center; background: linear-gradient(135deg, #ffccd5, #ffb3c1);">
+                <h3 style="color: #590d22; margin-bottom: 15px;">🎉 ¡GRACIAS POR ESTE PRIMER MES! 🎉</h3>
+                <p style="margin-bottom: 20px; font-size: 16px;">Un resumen de nuestros sentimientos en GIFs:</p>
+                
+                <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 20px;">
+                    <div style="text-align: center;">
+                        <img src="felicidad.gif" style="width: 120px; height: 120px; border-radius: 10px;" data-image-src="felicidad.gif">
+                        <div style="font-size: 12px; margin-top: 5px;">Felicidad</div>
+                    </div>
+                    <div style="text-align: center;">
+                        <img src="amor.gif" style="width: 120px; height: 120px; border-radius: 10px;" data-image-src="amor.gif">
+                        <div style="font-size: 12px; margin-top: 5px;">Amor</div>
+                    </div>
+                    <div style="text-align: center;">
+                        <img src="risas.gif" style="width: 120px; height: 120px; border-radius: 10px;" data-image-src="risas.gif">
+                        <div style="font-size: 12px; margin-top: 5px;">Risas</div>
+                    </div>
+                </div>
+                
+                <p style="font-weight: bold; color: #590d22;">¡Aquí va por muchos meses más juntos! ❤️</p>
+            </div>
+            <div class="post-caption" style="text-align: center; padding: 15px; font-weight: bold;">
+                Gracias Valeria por este mes increíble. Eres lo mejor que me ha pasado 💖 #Gracias #Amor #FuturoJuntos
+            </div>
+            <div class="tags-container">
+                <span class="post-tag">#Resumen</span>
+                <span class="post-tag">#GIFs</span>
+                <span class="post-tag">#Gracias</span>
+                <span class="post-tag">#Futuro</span>
+                <span class="post-tag">#AmorEterno</span>
+            </div>
+            <div class="post-actions">
+                <div class="post-actions-left">
+                    <i class="fas fa-heart active" data-post="final"></i>
+                    <i class="far fa-comment"></i>
+                    <i class="far fa-paper-plane"></i>
+                </div>
+            </div>
+            <div class="post-likes" id="likes-final">999 me gusta</div>
+            <div class="post-comments">
+                <div><span class="username">Valeria</span> No hay palabras para decirte cuánto te amo Erick, gracias por todo 💖</div>
+                <div><span class="username">ana_bff</span> Esto es tan hermoso chicos! 😭</div>
+                <div><span class="username">carlos_amigo</span> Los mejores deseos para los dos!</div>
+                <div><span class="username">sofia_ami</span> Se merecen toda la felicidad del mundo 💕</div>
+            </div>
+            <div class="post-time">HACE 2 DÍAS</div>
+        `;
+        feed.appendChild(finalPost);
+
+        // ============================================
+        // FIN DE NUEVAS PUBLICACIONES
+        // ============================================
+
+        // Agregar funcionalidad de "me gusta"
+        document.addEventListener('click', function(e) {
+            if (e.target.classList.contains('fa-heart')) {
+                const postId = e.target.getAttribute('data-post');
+                const likesElement = document.getElementById(`likes-${postId}`);
+                if (likesElement) {
+                    const currentLikesText = likesElement.textContent.replace(/[^0-9]/g, '');
+                    const currentLikes = currentLikesText ? parseInt(currentLikesText) : 0;
+                    const newLikes = e.target.classList.contains('far') ? currentLikes + 1 : currentLikes - 1;
+                    
+                    likesElement.textContent = `${newLikes.toLocaleString()} me gusta`;
+                    
+                    e.target.classList.toggle('far');
+                    e.target.classList.toggle('fas');
+                    e.target.classList.toggle('active');
+                    
+                    // Animación de corazón
+                    e.target.classList.add('heart-animation');
+                    setTimeout(() => {
+                        e.target.classList.remove('heart-animation');
+                    }, 1500);
+                }
+            }
+        });
+        
+        // Agregar funcionalidad para abrir imágenes en visor
+        document.addEventListener('click', function(e) {
+            // Verificar si se hizo clic en una imagen con data-image-src
+            const imageElement = e.target.closest('img[data-image-src]');
+            
+            if (imageElement) {
+                e.preventDefault();
+                
+                // Obtener el contenedor padre más cercano (post)
+                const postElement = imageElement.closest('.post');
+                const captionElement = postElement ? postElement.querySelector('.post-caption') : null;
+                const caption = captionElement ? captionElement.textContent : "";
+                
+                // Si la imagen está en un photo-grid, obtener todas las imágenes del grid
+                const photoGrid = imageElement.closest('.photo-grid');
+                
+                if (photoGrid) {
+                    // Obtener todas las imágenes del grid
+                    const gridImages = Array.from(photoGrid.querySelectorAll('img[data-image-src]'))
+                        .map(img => img.getAttribute('data-image-src') || img.src);
+                    
+                    // Encontrar el índice de la imagen clickeada
+                    const clickedIndex = Array.from(photoGrid.querySelectorAll('img[data-image-src]')).indexOf(imageElement);
+                    
+                    if (clickedIndex !== -1 && gridImages.length > 0) {
+                        openImageViewer(gridImages, clickedIndex, caption);
+                    }
+                } else {
+                    // Si es una imagen individual
+                    const imageSrc = imageElement.getAttribute('data-image-src') || imageElement.src;
+                    if (imageSrc) {
+                        openImageViewer([imageSrc], 0, caption);
+                    }
+                }
+            }
+        });
+        
+        // Funcionalidad para controles de video personalizados
+        document.addEventListener('click', function(e) {
+            // Botón de play/pausa
+            if (e.target.closest('.play-btn')) {
+                const videoContainer = e.target.closest('.video-container');
+                const video = videoContainer.querySelector('video');
+                if (video.paused) {
+                    video.play();
+                    e.target.closest('.play-btn').innerHTML = '<i class="fas fa-pause"></i>';
+                } else {
+                    video.pause();
+                    e.target.closest('.play-btn').innerHTML = '<i class="fas fa-play"></i>';
+                }
+            }
+            
+            // Botón de volumen
+            if (e.target.closest('.volume-btn')) {
+                const videoContainer = e.target.closest('.video-container');
+                const video = videoContainer.querySelector('video');
+                const volumeBtn = e.target.closest('.volume-btn');
+                if (video.muted) {
+                    video.muted = false;
+                    volumeBtn.innerHTML = '<i class="fas fa-volume-up"></i>';
+                } else {
+                    video.muted = true;
+                    volumeBtn.innerHTML = '<i class="fas fa-volume-mute"></i>';
+                }
+            }
+            
+            // Botón de pantalla completa
+            if (e.target.closest('.fullscreen-btn')) {
+                const videoContainer = e.target.closest('.video-container');
+                const video = videoContainer.querySelector('video');
+                if (!document.fullscreenElement) {
+                    if (video.requestFullscreen) {
+                        video.requestFullscreen();
+                    } else if (video.webkitRequestFullscreen) {
+                        video.webkitRequestFullscreen();
+                    } else if (video.msRequestFullscreen) {
+                        video.msRequestFullscreen();
+                    }
+                } else {
+                    if (document.exitFullscreen) {
+                        document.exitFullscreen();
+                    } else if (document.webkitExitFullscreen) {
+                        document.webkitExitFullscreen();
+                    } else if (document.msExitFullscreen) {
+                        document.msExitFullscreen();
+                    }
+                }
+            }
+        });
+        
+        // Actualizar ícono de play/pausa cuando el video cambie de estado
+        document.addEventListener('play', function(e) {
+            if (e.target.tagName === 'VIDEO') {
+                const videoContainer = e.target.closest('.video-container');
+                const playBtn = videoContainer.querySelector('.play-btn');
+                if (playBtn) {
+                    playBtn.innerHTML = '<i class="fas fa-pause"></i>';
+                }
+            }
+        }, true);
+        
+        document.addEventListener('pause', function(e) {
+            if (e.target.tagName === 'VIDEO') {
+                const videoContainer = e.target.closest('.video-container');
+                const playBtn = videoContainer.querySelector('.play-btn');
+                if (playBtn) {
+                    playBtn.innerHTML = '<i class="fas fa-play"></i>';
+                }
+            }
+        }, true);
+        
+        // Hacer que los corazones del banner también latan
+        const bannerHearts = document.querySelectorAll('.anniversary-banner .fa-heart');
+        bannerHearts.forEach(heart => {
+            setInterval(() => {
+                heart.classList.toggle('heart-animation');
+            }, 3000);
+        });
+    </script>
+</body>
+</html>
